@@ -216,7 +216,7 @@ FOOTER = f'''<footer class="site-footer">
   </div>
 </footer>'''
 
-ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>'
+ADSENSE = '<meta name="google-adsense-account" content="ca-pub-9332749804326149"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>'
 
 
 def faq_block(faqs):
