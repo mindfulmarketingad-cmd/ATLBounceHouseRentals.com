@@ -38,4 +38,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://atlbouncehouserentals.com/sitemap.xml
+Sitemap: https://www.atlbouncehouserentals.com/sitemap.xml

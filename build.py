@@ -13,7 +13,7 @@ import json, os, re, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE_DISPLAY = "(401) 889-0182"
 PHONE_HREF = "+14018890182"
-DOMAIN = "https://atlbouncehouserentals.com"
+DOMAIN = "https://www.atlbouncehouserentals.com"
 
 SERVICES = {
     "classic-bounce-house-rentals": "Classic Bounce House Rentals",
