@@ -1,29 +1,154 @@
 {
-  "redirects": [
-    { "source": "/compare", "destination": "/partners.html", "statusCode": 301 },
-    { "source": "/compare/", "destination": "/partners.html", "statusCode": 301 },
-    { "source": "/compare/:a([a-z0-9-]+?)-vs-:b([a-z0-9-]+)/", "destination": "/partners/:a/", "statusCode": 301 },
-    { "source": "/compare/:a([a-z0-9-]+?)-vs-:b([a-z0-9-]+)", "destination": "/partners/:a/", "statusCode": 301 },
-    { "source": "/compare/:path*", "destination": "/partners.html", "statusCode": 301 },
-
-    { "source": "/find", "destination": "/services/", "statusCode": 301 },
-    { "source": "/find/:slug(.*bounce-house.*)", "destination": "/services/classic-bounce-house-rentals/", "statusCode": 301 },
-    { "source": "/find/:slug(.*(?:table|chair|tent).*)", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/find/:slug(.*photo-booth.*)", "destination": "/services/interactive-rentals/", "statusCode": 301 },
-    { "source": "/find/:slug(.*(?:gender-reveal|halloween|party).*)", "destination": "/services/party-package-rentals/", "statusCode": 301 },
-    { "source": "/find/:path*", "destination": "/services/", "statusCode": 301 },
-
-    { "source": "/cities/:city/:slug(.*(?:table|chair|tent).*)", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/cities/:path*", "destination": "/#service-area", "statusCode": 301 },
-    { "source": "/locations/:path*", "destination": "/#service-area", "statusCode": 301 },
-    { "source": "/products", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/products/:path*", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/blog", "destination": "/", "statusCode": 301 },
-    { "source": "/blog/:path*", "destination": "/", "statusCode": 301 },
-
-    { "source": "/services/:slug(chiavari-chair-rentals|cocktail-table-rentals|farmhouse-table-rentals|ghost-chair-rentals|kids-table-and-chair-rentals|throne-chair-rentals|chair-rentals|table-rentals|tent-rentals)/", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/services/:slug(chiavari-chair-rentals|cocktail-table-rentals|farmhouse-table-rentals|ghost-chair-rentals|kids-table-and-chair-rentals|throne-chair-rentals|chair-rentals|table-rentals|tent-rentals)", "destination": "/services/tents-tables-and-chair-rentals/", "statusCode": 301 },
-    { "source": "/services/:slug(slushy-machine-rentals|snow-cone-machine-rentals|cotton-candy-machine-rentals|popcorn-machine-rentals)/", "destination": "/services/concession-rentals/", "statusCode": 301 },
-    { "source": "/services/:slug(slushy-machine-rentals|snow-cone-machine-rentals|cotton-candy-machine-rentals|popcorn-machine-rentals)", "destination": "/services/concession-rentals/", "statusCode": 301 }
-  ]
+ "redirects": [
+  {
+   "source": "/compare",
+   "destination": "/partners.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/compare/",
+   "destination": "/partners.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/compare/:a([a-z0-9-]+?)-vs-:b([a-z0-9-]+)/",
+   "destination": "/partners/:a/",
+   "statusCode": 301
+  },
+  {
+   "source": "/compare/:a([a-z0-9-]+?)-vs-:b([a-z0-9-]+)",
+   "destination": "/partners/:a/",
+   "statusCode": 301
+  },
+  {
+   "source": "/compare/:path*",
+   "destination": "/partners.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/",
+   "destination": "/services/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find",
+   "destination": "/services/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:slug(.*bounce-house.*)",
+   "destination": "/services/classic-bounce-house-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:slug(.*(?:table|chair|tent).*)",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:slug(.*photo-booth.*)",
+   "destination": "/services/interactive-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:slug(.*(?:gender-reveal|halloween|party).*)",
+   "destination": "/services/party-package-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:path*/",
+   "destination": "/services/",
+   "statusCode": 301
+  },
+  {
+   "source": "/find/:path*",
+   "destination": "/services/",
+   "statusCode": 301
+  },
+  {
+   "source": "/cities/:city/:slug(.*(?:table|chair|tent).*)",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/cities/:path*/",
+   "destination": "/#service-area",
+   "statusCode": 301
+  },
+  {
+   "source": "/cities/:path*",
+   "destination": "/#service-area",
+   "statusCode": 301
+  },
+  {
+   "source": "/locations/:path*/",
+   "destination": "/#service-area",
+   "statusCode": 301
+  },
+  {
+   "source": "/locations/:path*",
+   "destination": "/#service-area",
+   "statusCode": 301
+  },
+  {
+   "source": "/products/",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/products",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/products/:path*/",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/products/:path*",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/blog/",
+   "destination": "/",
+   "statusCode": 301
+  },
+  {
+   "source": "/blog",
+   "destination": "/",
+   "statusCode": 301
+  },
+  {
+   "source": "/blog/:path*/",
+   "destination": "/",
+   "statusCode": 301
+  },
+  {
+   "source": "/blog/:path*",
+   "destination": "/",
+   "statusCode": 301
+  },
+  {
+   "source": "/services/:slug(chiavari-chair-rentals|cocktail-table-rentals|farmhouse-table-rentals|ghost-chair-rentals|kids-table-and-chair-rentals|throne-chair-rentals|chair-rentals|table-rentals|tent-rentals)/",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/services/:slug(chiavari-chair-rentals|cocktail-table-rentals|farmhouse-table-rentals|ghost-chair-rentals|kids-table-and-chair-rentals|throne-chair-rentals|chair-rentals|table-rentals|tent-rentals)",
+   "destination": "/services/tents-tables-and-chair-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/services/:slug(slushy-machine-rentals|snow-cone-machine-rentals|cotton-candy-machine-rentals|popcorn-machine-rentals)/",
+   "destination": "/services/concession-rentals/",
+   "statusCode": 301
+  },
+  {
+   "source": "/services/:slug(slushy-machine-rentals|snow-cone-machine-rentals|cotton-candy-machine-rentals|popcorn-machine-rentals)",
+   "destination": "/services/concession-rentals/",
+   "statusCode": 301
+  }
+ ]
 }

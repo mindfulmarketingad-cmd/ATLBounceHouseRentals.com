@@ -288,6 +288,8 @@ table.hours tr.today td.day::after { content: " • Today"; font-size: 0.72rem; 
 .site-footer h4 { color: #fff; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
 .site-footer a { color: #aeb6c0; display: block; padding: 4px 0; font-size: 0.92rem; }
 .site-footer a:hover { color: #fff; }
+.site-footer a.btn { display: inline-block; color: #fff; background: var(--cta); padding: 9px 16px; }
+.site-footer a.btn:hover { background: var(--cta-dark); color: #fff; }
 .footer-brand { font-weight: 800; color: #fff; font-size: 1.2rem; margin-bottom: 10px; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 34px; padding-top: 20px; font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: #7e8896; }
 .footer-bottom a { display: inline; }
