@@ -82,7 +82,17 @@
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(payload)
-          }).catch(function () {});
+          }).then(function (r) { return r.text(); }).then(function (t) {
+            if (/lead_debug/.test(location.search)) {
+              var box = form.querySelector("[data-success]");
+              if (box) { var pre = document.createElement("pre"); pre.setAttribute("data-debug", ""); pre.style.whiteSpace = "pre-wrap"; pre.textContent = "FormSubmit: " + t; box.appendChild(pre); }
+            }
+          }).catch(function (err) {
+            if (/lead_debug/.test(location.search)) {
+              var box = form.querySelector("[data-success]");
+              if (box) { var pre = document.createElement("pre"); pre.textContent = "FormSubmit error: " + err; box.appendChild(pre); }
+            }
+          });
         } catch (err) { /* network unavailable */ }
       }
       track("generate_lead", { form: data.service ? "quote" : "contact", service: data.service, page_path: location.pathname });
