@@ -19,7 +19,7 @@
   years.forEach(function (el) { el.textContent = y; });
 
   // Where quote requests are emailed (FormSubmit, free, no account).
-  var LEAD_EMAIL = "";
+  var LEAD_EMAIL = "mindfulmarketingad@gmail.com";
 
   function track(name, params) {
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
