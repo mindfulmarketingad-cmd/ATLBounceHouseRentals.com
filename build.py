@@ -1273,6 +1273,29 @@ def build_404():
     open(os.path.join(ROOT, "404.html"), "w").write(page)
 
 
+def build_thanks():
+    page = head("Thanks, Your Request Is In | Atlanta Bounce House Rentals", "Your quote request was received.", DOMAIN + "/thanks.html")
+    page = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', page)
+    page += header() + f'''
+<section style="text-align:center;padding:90px 0;">
+  <div class="container">
+    <h1>Thanks, your request is in</h1>
+    <p class="muted">We're checking which Atlanta providers have your date open and will reach out shortly.</p>
+    <p style="margin-top:24px;">For the fastest answer on your date, call us now:</p>
+    <p style="margin-top:12px;"><a class="btn" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a></p>
+    <p style="margin-top:24px;"><a href="/bounce-houses/">Browse bounce houses</a> &nbsp;&middot;&nbsp; <a href="/services/">See all rental services</a></p>
+  </div>
+</section>
+
+{FOOTER}
+
+<script src="/js/main.js"></script>
+</body>
+</html>
+'''
+    open(os.path.join(ROOT, "thanks.html"), "w").write(page)
+
+
 def build_llms(providers):
     """Generate /llms.txt (llmstxt.org) so answer engines and LLMs can quickly
     understand and cite the site."""
@@ -1342,6 +1365,7 @@ def main():
     build_leads()
     build_legal()
     build_404()
+    build_thanks()
     build_sitemap(providers)
     build_llms(providers)
     print(f"Built site: {len(providers)} providers + services + bounce houses + legal + leads + llms.txt")

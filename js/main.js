@@ -61,11 +61,13 @@
         localStorage.setItem(key, JSON.stringify(existing));
       } catch (err) { /* storage unavailable */ }
 
+      var kind = data.service ? "quote" : "contact";
       if (LEAD_EMAIL) {
         var payload = {
-          _subject: "New quote request: " + (data.service || "Contact form") + (data.date ? " on " + data.date : "") + (data.zip ? " (" + data.zip + ")" : ""),
+          _subject: "New " + (kind === "quote" ? "quote request" : "message") + ": " + (data.service || "Contact form") + (data.date ? " on " + data.date : "") + (data.zip ? " (" + data.zip + ")" : ""),
           _template: "table",
           _captcha: "false",
+          _next: location.origin + "/thanks.html",
           _honey: form._honey ? form._honey.value : "",
           Name: data.name,
           Phone: data.phone,
@@ -77,25 +79,27 @@
           Page: data.page
         };
         if (data.email) payload._replyto = data.email;
-        try {
-          fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(payload)
-          }).then(function (r) { return r.text(); }).then(function (t) {
-            if (/lead_debug/.test(location.search)) {
-              var box = form.querySelector("[data-success]");
-              if (box) { var pre = document.createElement("pre"); pre.setAttribute("data-debug", ""); pre.style.whiteSpace = "pre-wrap"; pre.textContent = "FormSubmit: " + t; box.appendChild(pre); }
-            }
-          }).catch(function (err) {
-            if (/lead_debug/.test(location.search)) {
-              var box = form.querySelector("[data-success]");
-              if (box) { var pre = document.createElement("pre"); pre.textContent = "FormSubmit error: " + err; box.appendChild(pre); }
-            }
-          });
-        } catch (err) { /* network unavailable */ }
+        var post = document.createElement("form");
+        post.method = "POST";
+        post.action = "https://formsubmit.co/" + LEAD_EMAIL;
+        post.style.display = "none";
+        Object.keys(payload).forEach(function (k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = payload[k] || "";
+          post.appendChild(i);
+        });
+        document.body.appendChild(post);
+        var sent = false;
+        var go = function () { if (!sent) { sent = true; post.submit(); } };
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", { form: kind, service: data.service, page_path: location.pathname, event_callback: go });
+          setTimeout(go, 1200);
+        } else {
+          go();
+        }
+        return;
       }
-      track("generate_lead", { form: data.service ? "quote" : "contact", service: data.service, page_path: location.pathname });
+      track("generate_lead", { form: kind, service: data.service, page_path: location.pathname });
 
       var success = form.querySelector("[data-success]");
       var fields = form.querySelector("[data-fields]");
