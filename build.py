@@ -15,6 +15,16 @@ PHONE_DISPLAY = "(401) 889-0182"
 PHONE_HREF = "+14018890182"
 DOMAIN = "https://www.atlbouncehouserentals.com"
 
+# Homepage hero photo: "Bright inflatable slide with colorful turrets" by
+# Thérésa Hedges on Pexels (free Pexels license), served from Pexels' CDN
+# (auto-compressed, WebP where supported).
+HERO_PHOTO_PAGE = "https://www.pexels.com/photo/an-inflatable-slide-6379672/"
+HERO_PHOTO_CREDIT = "Thérésa Hedges"
+HERO_BASE = "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&cs=tinysrgb&fit=crop"
+HERO_SRC = HERO_BASE + "&w=1600&h=900"
+HERO_SRCSET = ", ".join(f"{HERO_BASE}&w={w}&h={h} {w}w" for w, h in [(640, 720), (1024, 760), (1600, 900), (2200, 1100)])
+OG_IMAGE = HERO_BASE + "&w=1200&h=630"
+
 SERVICES = {
     "classic-bounce-house-rentals": "Classic Bounce House Rentals",
     "bounce-and-slide-combo-rentals": "Bounce and Slide Combo Rentals",
@@ -39,6 +49,23 @@ SERVICES_SHORT = {
     "party-package-rentals": "Party Packages",
     "party-entertainment-and-staff-rentals": "Entertainment & Staff",
 }
+
+SERVICE_BLURBS = {
+    "classic-bounce-house-rentals": "Castle and themed bounce houses for backyard birthdays and block parties.",
+    "bounce-and-slide-combo-rentals": "A bounce area and a slide in one unit, a favorite for kids 4 to 12.",
+    "water-slide-rentals": "Wet slides and splash combos to beat the Georgia summer heat.",
+    "obstacle-course-rentals": "Inflatable race courses for field days, church events and teens.",
+    "concession-rentals": "Popcorn, cotton candy, snow cone and slushy machines.",
+    "tents-tables-and-chair-rentals": "Shade and seating for parties, cookouts and events of any size.",
+    "interactive-rentals": "Games, challenges and photo fun for older kids and adults.",
+    "party-package-rentals": "A bounce house plus tables, chairs and extras bundled together.",
+    "party-entertainment-and-staff-rentals": "Attendants, entertainers and staff so you can enjoy the party.",
+}
+
+# Shown after a quote form is sent. Pushes the visitor to call, the fastest way to book.
+FORM_SUCCESS = (f'<div data-success class="form-success" style="display:none;">'
+                f'<strong>Thanks, your request is in.</strong> For the fastest answer on your date, call us now:'
+                f'<a class="btn btn-call btn-block" href="tel:{PHONE_HREF}" style="margin-top:12px;">Call {PHONE_DISPLAY}</a></div>')
 
 KEYWORDS = [
     (["water slide", "waterslide", "water-slide", "splash", "slip"], "water-slide-rentals"),
@@ -166,44 +193,46 @@ def header(active=""):
         <a href="/"{cls("home")}>Home</a>
         <a href="/services/"{cls("services")}>Services</a>
         <a href="/bounce-houses/"{cls("bounce-houses")}>Bounce Houses</a>
-        <a href="/partners.html"{cls("partners")}>Partners</a>
-        <a href="/leads.html"{cls("leads")}>Leads</a>
+        <a href="/partners.html"{cls("partners")}>Providers</a>
+        <a href="/#quote" class="nav-quote">Get a Free Quote</a>
       </nav>
-      <a class="phone-cta" href="tel:{PHONE_HREF}"><span><span class="ph-label">Call Now</span>{PHONE_DISPLAY}</span></a>
+      <a class="phone-cta" href="tel:{PHONE_HREF}"><span><span class="ph-label">Call Now</span><span class="ph-num">{PHONE_DISPLAY}</span><span class="ph-short">Call</span></span></a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     </div>
   </div>
 </header>'''
 
 
-FOOTER = f'''<footer class="site-footer">
+def footer(quote_href="/#quote"):
+    svc = "\n        ".join(f'<a href="/services/{k}/">{v}</a>' for k, v in SERVICES.items())
+    return f'''<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Atlanta Bounce House Rentals</div>
-        <p>Your trusted directory for bounce house and party rentals across Atlanta, Georgia.</p>
-        <p><a href="tel:{PHONE_HREF}"><strong>{PHONE_DISPLAY}</strong></a></p>
+        <p>The directory for bounce house and party rentals across Atlanta, Georgia. Tell us your date and we'll match you with an available local provider.</p>
+        <p><a class="footer-phone" href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a></p>
+        <p><a class="btn btn-small" href="{quote_href}">Get a Free Quote</a></p>
       </div>
       <div>
-        <h4>Top Services</h4>
-        <a href="/services/classic-bounce-house-rentals/">Classic Bounce Houses</a>
-        <a href="/services/water-slide-rentals/">Water Slides</a>
-        <a href="/services/obstacle-course-rentals/">Obstacle Courses</a>
-        <a href="/services/party-package-rentals/">Party Packages</a>
+        <h4>Rental Services</h4>
+        {svc}
         <a href="/services/">All Services</a>
       </div>
       <div>
-        <h4>Directory</h4>
-        <a href="/">Home</a>
-        <a href="/services/">Services</a>
+        <h4>Find Rentals</h4>
         <a href="/bounce-houses/">Bounce Houses for Rent</a>
-        <a href="/partners.html">Partners</a>
-        <a href="/leads.html">Leads</a>
+        <a href="/bounce-houses/rainbow-castle-bounce-house/">Rainbow Castle Bounce House</a>
+        <a href="/partners.html">All Atlanta Providers</a>
+        <a href="/#top-providers">Top-Rated Providers</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">Rental FAQ</a>
       </div>
       <div>
         <h4>Company</h4>
         <a href="/legal/about.html">About Us</a>
         <a href="/legal/contact.html">Contact</a>
+        <a href="/leads.html">For Rental Companies</a>
         <a href="/legal/privacy-policy.html">Privacy Policy</a>
         <a href="/legal/terms.html">Terms of Service</a>
         <a href="/legal/disclaimer.html">Disclaimer</a>
@@ -214,7 +243,14 @@ FOOTER = f'''<footer class="site-footer">
       <span>Atlanta, Georgia &middot; <a href="/legal/privacy-policy.html">Privacy</a> &middot; <a href="/legal/terms.html">Terms</a></span>
     </div>
   </div>
-</footer>'''
+</footer>
+<div class="mobile-cta" role="region" aria-label="Contact">
+  <a class="mc-call" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
+  <a class="mc-quote" href="{quote_href}">Free Quote</a>
+</div>'''
+
+
+FOOTER = footer()
 
 ADSENSE = '<meta name="google-adsense-account" content="ca-pub-9332749804326149"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>'
 
@@ -266,11 +302,11 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{DOMAIN}/images/hero-bounce-house.svg">
+<meta property="og:image" content="{OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{DOMAIN}/images/hero-bounce-house.svg">
+<meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="stylesheet" href="/css/style.css">
 {ADSENSE}
 {extra}</head>
@@ -335,16 +371,11 @@ def coverage_areas(providers):
 
 
 def build_index(providers):
-    svc_links = "\n      ".join(
-        f'<li><a href="/services/{s}/">{SERVICES[s]} in Atlanta Georgia</a></li>' for s in SERVICES)
     areas = coverage_areas(providers)
-    area_links = "\n      ".join(f'<li>{esc(a)}</li>' for a in areas)
-    chips = "\n          ".join(
-        f'<button type="button" data-q="{SERVICES[s].lower()}">{SERVICES[s]}</button>' for s in SERVICES)
 
     faqs = [
         ("How much does it cost to rent a bounce house in Atlanta?",
-         "<p>In Atlanta, a classic bounce house typically rents for about $120&ndash;$260 per day, while larger combo units, water slides and obstacle courses range from roughly $180 to $900+ depending on size. Full party packages run from around $220 to $1,800+. Final pricing depends on the date, delivery distance, rental length and add-ons. <a href=\"/#providers\">Request a free quote</a> for an exact figure.</p>"),
+         "<p>In Atlanta, a classic bounce house typically rents for about $120&ndash;$260 per day, while larger combo units, water slides and obstacle courses range from roughly $180 to $900+ depending on size. Full party packages run from around $220 to $1,800+. Final pricing depends on the date, delivery distance, rental length and add-ons. <a href=\"/#quote\">Request a free quote</a> for an exact figure.</p>"),
         ("How do I book a bounce house rental in Atlanta?",
          "<p>Use the free quote form on this page or call <a href=\"tel:+14018890182\">(401) 889-0182</a>. Tell us your event date, ZIP code and what you need, and we'll match you with available providers from our Atlanta directory so you can compare and book.</p>"),
         ("What areas around Atlanta do you serve?",
@@ -372,94 +403,163 @@ def build_index(providers):
         "Atlanta Bounce House Rental Directory | Connect With All Providers And Compare",
         "Atlanta Bounce House Rental directory connecting you with all local providers. Search by service, compare bounce houses, water slides, obstacle courses and party rentals across Atlanta, Georgia. Free quotes.",
         DOMAIN + "/", extra)
+    sc = {x["slug"]: x for x in (SERVICE_CONTENT or [])}
+    svc_cards = "\n      ".join(
+        f'''<a class="svc-card" href="/services/{k}/">
+        <h3>{v}</h3>
+        <p>{SERVICE_BLURBS[k]}</p>
+        <span class="svc-meta">{("From " + sc[k]["prices"][0]["amount"]) if k in sc else "See prices"} &middot; <span class="more">Prices &amp; providers &rarr;</span></span>
+      </a>''' for k, v in SERVICES.items())
+    top = providers[:8]
+    bh = json.load(open(os.path.join(ROOT, "data", "bounce-houses.json")))
+    bh_cards = "\n      ".join(
+        f'''<a class="bh-feature" href="/bounce-houses/{it["slug"]}/">
+        <img src="{it["images"][0]}" alt="{esc(it["name"])} set up on a lawn" width="480" height="480" loading="lazy">
+        <div>
+          <div class="eyebrow">{esc(it["category"])}</div>
+          <h3>{esc(it["name"])}</h3>
+          <p>{esc(it["tagline"])}</p>
+          <p class="bh-from">From <strong>${it["pricing"][0]["price"]}</strong> &middot; delivery, setup and teardown included</p>
+          <span class="more">See sizes, pricing and policies &rarr;</span>
+        </div>
+      </a>''' for it in bh[:2])
+    area_chips = "\n      ".join(f'<li>{esc(a)}</li>' for a in areas)
+    popular = "\n          ".join(
+        f'<a href="/services/{k}/">{SERVICES_SHORT[k]}</a>' for k in
+        ["classic-bounce-house-rentals", "bounce-and-slide-combo-rentals", "water-slide-rentals",
+         "obstacle-course-rentals", "tents-tables-and-chair-rentals", "party-package-rentals"])
+
     html_out += header("home") + f'''
 <section class="hero">
-  <div class="container">
+  <img class="hero-bg" src="{HERO_SRC}" srcset="{HERO_SRCSET}" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1600" height="900">
+  <div class="container hero-grid">
     <div class="hero-copy">
+      <div class="hero-eyebrow">Free quotes &middot; All of metro Atlanta</div>
       <h1>Atlanta Bounce House Rental Directory</h1>
-      <p class="lead">Find, compare and book bounce houses, water slides and party rentals from trusted providers across Atlanta, Georgia.</p>
-      <div class="hero-search">
-        <label for="hero-search-input">What do you need for your event?</label>
-        <div class="search-row">
-          <input type="search" id="hero-search-input" placeholder="Try &quot;water slide&quot;, &quot;bounce house&quot;, &quot;tents&quot;..." aria-label="Search for a service">
-          <a class="btn" href="#providers" id="hero-search-btn">Search</a>
-        </div>
-        <div class="chips">
-          {chips}
-        </div>
+      <p class="lead">Bounce houses, water slides and party rentals from {len(providers)} local Atlanta providers. Tell us your date and ZIP code and we'll match you with a company that has your rental available.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
+        <a class="btn btn-light btn-lg" href="#quote">Get a Free Quote</a>
       </div>
-      <ul class="hero-points">
-        <li>Compare every local provider in one place</li>
-        <li>Free, no-obligation quotes in minutes</li>
-        <li>Serving Atlanta and all surrounding metro areas</li>
+      <ul class="trust-row">
+        <li><strong>{len(providers)}</strong> local providers</li>
+        <li><strong>9</strong> rental categories</li>
+        <li><strong>Free</strong>, no-obligation quotes</li>
+        <li>Delivery, setup &amp; pickup</li>
       </ul>
+      <div class="hero-popular">
+        <span>Popular:</span>
+          {popular}
+      </div>
     </div>
 
-    <div class="quote-card">
+    <div class="quote-card" id="quote">
       <h2>Get a Free Quote</h2>
-      <p class="sub">Tell us about your event and we'll connect you with available Atlanta providers.</p>
+      <p class="sub">Takes 30 seconds. Prefer to talk? Call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a>.</p>
       <form data-quote-form novalidate>
-        <div data-success class="form-success" style="display:none;">
-          Thanks! Your request was received. An Atlanta provider will contact you shortly. Need it now? Call <strong>{PHONE_DISPLAY}</strong>.
-        </div>
+        {FORM_SUCCESS}
         <div data-fields>
-          <div class="field"><label for="q-name">Full Name</label><input id="q-name" name="name" type="text" required></div>
-          <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" required></div>
-          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required></div>
-          <div class="field"><label for="q-service">Service Needed</label>
+          <div class="field two">
+            <div><label for="q-name">Full Name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+            <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="q-service">What do you need?</label>
             <select id="q-service" name="service">
               {"".join(f'<option value="{SERVICES[s]}">{SERVICES[s]}</option>' for s in SERVICES)}
             </select>
           </div>
-          <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field two">
             <div><label for="q-date">Event Date</label><input id="q-date" name="event_date" type="date"></div>
-            <div><label for="q-zip">ZIP Code</label><input id="q-zip" name="zip" type="text" placeholder="30303"></div>
+            <div><label for="q-zip">ZIP Code</label><input id="q-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="30303"></div>
           </div>
-          <div class="field"><label for="q-msg">Event Details</label><textarea id="q-msg" name="message" rows="2" placeholder="Guests, ages, venue..."></textarea></div>
-          <button class="btn btn-block" type="submit">Get My Free Quote</button>
+          <div class="field"><label for="q-msg">Event Details (optional)</label><textarea id="q-msg" name="message" rows="2" placeholder="Guests, ages, venue..."></textarea></div>
+          <button class="btn btn-call btn-block btn-lg" type="submit">Get My Free Quote</button>
           <p class="form-note">No spam. Your details are only shared with matched providers.</p>
         </div>
       </form>
     </div>
   </div>
+  <a class="photo-credit" href="{HERO_PHOTO_PAGE}" rel="nofollow noopener" target="_blank">Photo: {HERO_PHOTO_CREDIT} / Pexels</a>
 </section>
 
-<section id="services">
+<section id="how-it-works" class="steps-section">
+  <div class="container">
+    <div class="section-head center">
+      <div class="eyebrow">How It Works</div>
+      <h2>Book a Bounce House in Three Steps</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1</span><h3>Tell us about your party</h3><p>Call or send the quote form with your date, ZIP code and what you want to rent.</p></li>
+      <li><span class="step-num">2</span><h3>Get matched</h3><p>We check our Atlanta directory for providers that serve your area and have your date open.</p></li>
+      <li><span class="step-num">3</span><h3>Compare and book</h3><p>Pick the rental and price that fit. The provider delivers, sets up and picks up.</p></li>
+    </ol>
+    <p class="center"><a class="btn btn-call" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-ghost" href="#quote">Request a Quote Online</a></p>
+  </div>
+</section>
+
+<section class="alt" id="services">
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">What You Can Rent</div>
       <h2>All Bounce House Rental Services In Atlanta Georgia</h2>
-      <p>Explore every rental category available across the Atlanta metro and request a free quote on any of them.</p>
+      <p>Pick a category to see typical Atlanta prices and the providers that offer it.</p>
     </div>
-    <ul class="bullet-services">
-      {svc_links}
-    </ul>
+    <div class="svc-grid">
+      {svc_cards}
+    </div>
+    <p class="center" style="margin-top:26px;"><a href="/services/">See all services &rarr;</a></p>
   </div>
 </section>
 
-<section class="alt" id="service-area">
+<section id="bounce-houses">
   <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Service Area</div>
-      <h2>Bounce House Rentals Across Metro Atlanta</h2>
-      <p>The {len(providers)} providers in our directory are based across these Atlanta neighborhoods and ZIP codes, and serve the surrounding metro area:</p>
+    <div class="section-head flex">
+      <div>
+        <div class="eyebrow">Ready to Rent</div>
+        <h2>Bounce Houses for Rent in Atlanta</h2>
+      </div>
+      <a class="view-all" href="/bounce-houses/">Browse bounce houses &rarr;</a>
     </div>
-    <ul class="bullet-services" style="columns:3;margin-bottom:30px;">
-      {area_links}
-    </ul>
+    <div class="bh-features">
+      {bh_cards}
+    </div>
   </div>
 </section>
 
-<section id="providers">
+<section class="alt" id="top-providers">
   <div class="container">
     <div class="section-head flex">
       <div>
         <div class="eyebrow">The Directory</div>
-        <h2>Bounce House &amp; Party Rental Providers in Atlanta Georgia</h2>
+        <h2>Top-Rated Bounce House &amp; Party Rental Providers in Atlanta Georgia</h2>
       </div>
-      <a class="view-all" href="/partners.html">View all {len(providers)} &#8599;</a>
+      <a class="view-all" href="/partners.html">View all {len(providers)} providers &rarr;</a>
     </div>
-{provider_table(providers)}
+    <div class="table-wrap">
+      <table class="provider-table">
+        <thead>
+          <tr><th>Contractor</th><th>Rating</th><th class="num">Reviews</th><th>Verified</th><th>Services</th><th></th></tr>
+        </thead>
+        <tbody>
+{provider_rows(top)}
+        </tbody>
+      </table>
+    </div>
+    <p class="center" style="margin-top:24px;"><a class="btn btn-ghost" href="/partners.html">See all {len(providers)} Atlanta providers</a></p>
+  </div>
+</section>
+
+<section id="service-area">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Service Area</div>
+      <h2>Bounce House Rentals Across Metro Atlanta</h2>
+      <p>Providers in our directory are based across these Atlanta neighborhoods and deliver throughout the surrounding metro:</p>
+    </div>
+    <ul class="area-chips">
+      {area_chips}
+    </ul>
   </div>
 </section>
 {faq_html}
@@ -467,15 +567,14 @@ def build_index(providers):
 <section class="cta-band">
   <div class="container">
     <h2>Ready to Book Your Atlanta Bounce House Rental?</h2>
-    <p>Get matched with available providers in minutes. Compare quotes, check availability and lock in your date with confidence.</p>
-    <a class="btn" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
+    <p>Call now and we'll check which providers have your date open, or send a quote request and compare options.</p>
+    <p><a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-light btn-lg" href="#quote">Get a Free Quote</a></p>
   </div>
 </section>
 
 {FOOTER}
 
 <script src="/js/main.js"></script>
-<script src="/js/directory.js"></script>
 </body>
 </html>
 '''
@@ -501,7 +600,7 @@ def build_partners(providers):
   <div class="container">
 {provider_table(providers)}
     <div class="callout" style="margin-top:26px;">
-      <p><strong>Ready to book?</strong> Contact for every provider is handled through the directory &mdash; call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a> or <a href="/#providers">request a free quote</a> and we'll connect you with an available company for your event.</p>
+      <p><strong>Ready to book?</strong> Contact for every provider is handled through the directory &mdash; call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a> or <a href="/#quote">request a free quote</a> and we'll connect you with an available company for your event.</p>
     </div>
   </div>
 </section>
@@ -608,8 +707,9 @@ def build_partner_pages(providers):
         <div class="quote-card" style="margin-bottom:22px;">
           <h2>Request a Free Quote</h2>
           <p class="sub">Check availability with {esc(name)} and compare Atlanta providers.</p>
-          <a class="btn btn-block" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
-          <p class="form-note" style="margin-top:14px;">Or <a href="/#providers">submit a quote request</a> and we'll match you with available providers.</p>
+          <a class="btn btn-call btn-block btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
+          <a class="btn btn-ghost btn-block" href="/#quote" style="margin-top:10px;">Request a Free Quote Online</a>
+          <p class="form-note" style="margin-top:14px;">We'll check availability and match you with an Atlanta provider for your date.</p>
         </div>
 
         <div class="info-box">
@@ -641,8 +741,13 @@ SERVICE_CONTENT = json.load(open(os.path.join(ROOT, "data", "service-content.jso
 
 
 def build_services_index():
+    sc = {x["slug"]: x for x in (SERVICE_CONTENT or [])}
     links = "\n      ".join(
-        f'<li><a href="/services/{s}/">{SERVICES[s]} in Atlanta Georgia</a></li>' for s in SERVICES)
+        f'''<a class="svc-card" href="/services/{k}/">
+        <h3>{v} in Atlanta Georgia</h3>
+        <p>{SERVICE_BLURBS[k]}</p>
+        <span class="svc-meta">{("From " + sc[k]["prices"][0]["amount"]) if k in sc else "See prices"} &middot; <span class="more">Prices &amp; providers &rarr;</span></span>
+      </a>''' for k, v in SERVICES.items())
     html_out = head(
         "Bounce House Rental In Atlanta Georgia",
         "Browse every Bounce House Rental service in Atlanta, Georgia. Classic bounce houses, water slides, obstacle courses, concessions, tents, party packages and more with free quotes.",
@@ -659,11 +764,14 @@ def build_services_index():
 <section>
   <div class="container content" style="max-width:none;">
     <h2>All Bounce House Rental Services in Atlanta</h2>
-    <ul class="bullet-services">
+    <div class="svc-grid">
       {links}
-    </ul>
+    </div>
     <div class="callout">
-      <p><strong>Not sure what you need?</strong> Call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a> or <a href="/#providers">request a free quote</a> and an Atlanta provider will help you choose the right rentals for your event.</p>
+      <p><strong>Looking for a specific bounce house?</strong> See <a href="/bounce-houses/">bounce houses for rent</a> with photos and pricing, or compare <a href="/partners.html">all Atlanta providers</a>.</p>
+    </div>
+    <div class="callout">
+      <p><strong>Not sure what you need?</strong> Call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a> or <a href="/#quote">request a free quote</a> and an Atlanta provider will help you choose the right rentals for your event.</p>
     </div>
   </div>
 </section>
@@ -672,7 +780,7 @@ def build_services_index():
   <div class="container">
     <h2>Get a Free Atlanta Bounce House Quote</h2>
     <p>Compare providers and pricing across the Atlanta metro in minutes.</p>
-    <a class="btn" href="/#providers">Request a Free Quote</a>
+    <p><a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-light btn-lg" href="/#quote">Request a Free Quote</a></p>
   </div>
 </section>
 
@@ -720,7 +828,7 @@ def build_service_pages(providers):
         hi = s["prices"][-1]["amount"]
         faqs = [
             (f"How much do {nml} cost in Atlanta?",
-             f"<p>In the Atlanta area, {nml} typically range from {lo} for a small event up to {hi} for the largest setups. The final price depends on your date, the unit size, delivery distance and rental length. <a href=\"/#providers\">Request a free quote</a> for exact pricing.</p>"),
+             f"<p>In the Atlanta area, {nml} typically range from {lo} for a small event up to {hi} for the largest setups. The final price depends on your date, the unit size, delivery distance and rental length. <a href=\"#quote\">Request a free quote</a> for exact pricing.</p>"),
             (f"How do I book {nml} in Atlanta?",
              f"<p>Call <a href=\"tel:{PHONE_HREF}\">{PHONE_DISPLAY}</a> or submit the quote form on this page. We'll match you with available Atlanta providers that offer {nml} for your date.</p>"),
             (f"Do providers deliver {nml} across metro Atlanta?",
@@ -729,6 +837,9 @@ def build_service_pages(providers):
              f"<p>Booking 2&ndash;4 weeks ahead is recommended for weekend dates in Atlanta's busy spring and summer season. Last-minute requests are welcome too&mdash;call {PHONE_DISPLAY} to check availability.</p>"),
         ]
         faq_html, faq_ld = faq_block(faqs)
+        related_bh = ""
+        if slug in ("classic-bounce-house-rentals", "bounce-and-slide-combo-rentals", "party-package-rentals"):
+            related_bh = (f'''        <div class="callout"><p><strong>Want a specific unit?</strong> Browse <a href="/bounce-houses/">bounce houses for rent in Atlanta</a> with sizes, photos and pricing, like the <a href="/bounce-houses/rainbow-castle-bounce-house/">Rainbow Castle Bounce House</a>.</p></div>\n''')
         extra = (f'<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False)}\n</script>\n'
                  f'<script type="application/ld+json">\n{json.dumps(bc, ensure_ascii=False)}\n</script>\n{faq_ld}')
 
@@ -766,20 +877,21 @@ def build_service_pages(providers):
             {providers_links}
         </ul>
 
+        <p><a href="/partners.html">See all Atlanta rental providers &rarr;</a></p>
+{related_bh}
         <h2>Other Bounce House Rental Services in Atlanta</h2>
         <ul>
             {others}
         </ul>
+        <p><a href="/services/">&larr; Back to all services</a></p>
       </div>
 
       <aside>
-        <div class="quote-card" style="position:sticky; top:90px;">
+        <div class="quote-card sticky-card" id="quote">
           <h2>Free Quote</h2>
           <p class="sub">Request pricing for {s["name"].lower()} in Atlanta.</p>
           <form data-quote-form novalidate>
-            <div data-success class="form-success" style="display:none;">
-              Thanks! A provider will contact you shortly. Call <strong>{PHONE_DISPLAY}</strong> for immediate help.
-            </div>
+            {FORM_SUCCESS}
             <div data-fields>
               <div class="field"><label for="q-name">Full Name</label><input id="q-name" name="name" type="text" required></div>
               <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" required></div>
@@ -806,11 +918,11 @@ def build_service_pages(providers):
   <div class="container">
     <h2>Book {s["name"]} in Atlanta Today</h2>
     <p>Compare available Atlanta providers and lock in your date. Free quotes, no obligation.</p>
-    <a class="btn" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a>
+    <p><a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-light btn-lg" href="#quote">Get a Free Quote</a></p>
   </div>
 </section>
 
-{FOOTER}
+{footer("#quote")}
 
 <script src="/js/main.js"></script>
 </body>
@@ -861,6 +973,9 @@ def build_bounce_houses():
     <div class="bh-grid">
 {cards_html}
     </div>
+    <div class="callout" style="margin-top:34px;">
+      <p><strong>Need something else?</strong> Compare <a href="/services/classic-bounce-house-rentals/">classic bounce houses</a>, <a href="/services/bounce-and-slide-combo-rentals/">bounce and slide combos</a>, <a href="/services/water-slide-rentals/">water slides</a> and <a href="/services/party-package-rentals/">party packages</a> from <a href="/partners.html">Atlanta providers</a>, or <a href="/#quote">request a free quote</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -868,7 +983,7 @@ def build_bounce_houses():
   <div class="container">
     <h2>Need Help Choosing?</h2>
     <p>Call us and we'll match you with the right bounce house for your event size and budget.</p>
-    <a class="btn" href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a>
+    <p><a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-light btn-lg" href="/#quote">Get a Free Quote</a></p>
   </div>
 </section>
 
@@ -967,6 +1082,15 @@ def build_bounce_houses():
         <ul class="bh-policy-list">
           {policies_html}
         </ul>
+
+        <h3 style="margin-top:28px;">Related Rentals</h3>
+        <ul>
+          <li><a href="/bounce-houses/">All bounce houses for rent in Atlanta</a></li>
+          <li><a href="/services/classic-bounce-house-rentals/">Classic bounce house rentals in Atlanta</a></li>
+          <li><a href="/services/bounce-and-slide-combo-rentals/">Bounce and slide combo rentals</a></li>
+          <li><a href="/services/party-package-rentals/">Party package rentals</a></li>
+          <li><a href="/partners.html">Compare all Atlanta providers</a></li>
+        </ul>
       </div>
 
       <!-- Right: pricing + contact -->
@@ -981,7 +1105,7 @@ def build_bounce_houses():
           </ul>
         </div>
 
-        <div class="bh-contact-card">
+        <div class="bh-contact-card" id="quote">
           <h3>Get Pricing &amp; Reserve</h3>
           <p class="sub">Call us or fill out the form below and we&rsquo;ll confirm availability and send you a quote.</p>
           <a class="bh-call-btn" href="tel:{PHONE_HREF}">
@@ -990,9 +1114,7 @@ def build_bounce_houses():
           </a>
           <div class="bh-or">— or fill out the form —</div>
           <form data-quote-form novalidate>
-            <div data-success class="form-success" style="display:none;">
-              Thanks! We received your request for the {esc(it["name"])}. We&rsquo;ll be in touch shortly. Need it sooner? Call <strong>{PHONE_DISPLAY}</strong>.
-            </div>
+            {FORM_SUCCESS}
             <div data-fields>
               <div class="field"><label for="q-name">Full Name</label><input id="q-name" name="name" type="text" required></div>
               <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" required></div>
@@ -1016,12 +1138,12 @@ def build_bounce_houses():
 <section class="cta-band">
   <div class="container">
     <h2>Ready to Book?</h2>
-    <p>Call us now to check availability and lock in your date with a $50 deposit.</p>
-    <a class="btn" href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a>
+    <p>Call us now to check availability and lock in your date with a ${it["deposit"]} deposit.</p>
+    <p><a class="btn btn-call btn-lg" href="tel:{PHONE_HREF}">Call {PHONE_DISPLAY}</a> <a class="btn btn-light btn-lg" href="#quote">Request a Quote</a></p>
   </div>
 </section>
 
-{FOOTER}
+{footer("#quote")}
 
 <script src="/js/main.js"></script>
 </body>
@@ -1128,15 +1250,18 @@ def build_legal():
 
 def build_404():
     page = head("Page Not Found | Atlanta Bounce House Rentals", "Page not found.", DOMAIN + "/404.html")
-    page = page.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">')
+    page = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', page)
     page += header() + f'''
 <section style="text-align:center;padding:90px 0;">
   <div class="container">
     <h1>404 &mdash; Page Not Found</h1>
     <p class="muted">The page you're looking for doesn't exist or has moved.</p>
-    <p style="margin-top:24px;"><a class="btn" href="/">Back to Home</a> &nbsp; <a class="btn btn-ghost" href="/services/">Browse Services</a></p>
+    <p style="margin-top:24px;"><a class="btn" href="/">Back to Home</a> &nbsp; <a class="btn btn-ghost" href="/services/">Browse Services</a> &nbsp; <a class="btn btn-ghost" href="/partners.html">Find a Provider</a></p>
+    <p style="margin-top:18px;">Or call <a href="tel:{PHONE_HREF}">{PHONE_DISPLAY}</a> and we'll find a rental for you.</p>
   </div>
 </section>
+
+{FOOTER}
 
 <script src="/js/main.js"></script>
 </body>
