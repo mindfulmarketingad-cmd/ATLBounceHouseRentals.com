@@ -252,6 +252,8 @@ def footer(quote_href="/#quote"):
 
 FOOTER = footer()
 
+GA4_ID = "G-FLXJLX1PC4"
+GA4 = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA4_ID}");</script>"""
 ADSENSE = '<meta name="google-adsense-account" content="ca-pub-9332749804326149"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>'
 
 
@@ -308,6 +310,7 @@ def head(title, desc, canonical, extra=""):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="stylesheet" href="/css/style.css">
+{GA4}
 {ADSENSE}
 {extra}</head>
 <body>

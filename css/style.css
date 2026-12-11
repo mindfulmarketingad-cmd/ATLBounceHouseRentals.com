@@ -402,3 +402,4 @@ table.hours tr.today td.day::after { content: " • Today"; font-size: 0.72rem; 
   .provider-table td.arrow { display: none; }
   h1 { font-size: 1.7rem; }
 }
+[aria-invalid="true"] { border-color: #d33 !important; }
