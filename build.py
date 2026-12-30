@@ -350,7 +350,17 @@ def faq_block(faqs):
     return section, f'<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False)}\n</script>\n'
 
 
+def load_css():
+    return open(os.path.join(ROOT, "css", "style.css"), encoding="utf-8").read()
+
+
+SITE_CSS = None
+
+
 def head(title, desc, canonical, extra="", lcp_preload=""):
+    global SITE_CSS
+    if SITE_CSS is None:
+        SITE_CSS = load_css()
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -377,8 +387,9 @@ def head(title, desc, canonical, extra="", lcp_preload=""):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG_IMAGE}">
-{lcp_preload}<link rel="preload" href="/css/style.css" as="style">
-<link rel="stylesheet" href="/css/style.css">
+{lcp_preload}<style>
+{SITE_CSS}
+</style>
 {GA4}
 {ADSENSE}
 {extra}</head>
