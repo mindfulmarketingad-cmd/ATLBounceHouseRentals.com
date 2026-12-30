@@ -18,6 +18,27 @@
   var y = new Date().getFullYear();
   years.forEach(function (el) { el.textContent = y; });
 
+  // Load partner maps after LCP so the embed stays off the LCP path.
+  function loadDeferredMaps() {
+    var frames = document.querySelectorAll("iframe[data-src]");
+    frames.forEach(function (frame) {
+      if (!frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+    });
+  }
+  function whenLcpReady(fn) {
+    var called = false;
+    function go() { if (called) return; called = true; fn(); }
+    try {
+      var po = new PerformanceObserver(function (list) {
+        if (list.getEntries().length) { po.disconnect(); go(); }
+      });
+      po.observe({ type: "largest-contentful-paint", buffered: true });
+    } catch (e) { /* older browsers */ }
+    window.addEventListener("load", function () { setTimeout(go, 1200); });
+    setTimeout(go, 3000);
+  }
+  whenLcpReady(loadDeferredMaps);
+
   // Where quote requests are emailed (FormSubmit, free, no account).
   var LEAD_EMAIL = "mindfulmarketingad@gmail.com";
 

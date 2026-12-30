@@ -1,8 +1,5 @@
-Place the homepage hero photo here as:
+Homepage hero images live in images/hero/ as AVIF, WebP, and JPEG
+at 640, 750, 828, 1024, 1600 and 2200 px widths.
 
-    hero-bounce-house.jpg
-
-It is used as the background of the homepage hero banner
-(referenced in css/style.css under the .hero rule). Recommended size:
-~1600x1000px, optimized JPG/WebP under ~300KB. Until the file is added,
-the hero gracefully falls back to a light-blue gradient.
+Bounce house photos live in images/bounce-houses/ with matching
+AVIF/WebP/JPEG srcset files.

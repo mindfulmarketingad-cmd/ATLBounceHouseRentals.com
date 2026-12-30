@@ -16,14 +16,22 @@ PHONE_HREF = "+14018890182"
 DOMAIN = "https://www.atlbouncehouserentals.com"
 
 # Homepage hero photo: "Bright inflatable slide with colorful turrets" by
-# Thérésa Hedges on Pexels (free Pexels license), served from Pexels' CDN
-# (auto-compressed, WebP where supported).
+# Thérésa Hedges on Pexels (free Pexels license). Self-hosted as AVIF/WebP/JPEG
+# with a responsive srcset so mobile LCP does not wait on a third-party CDN.
 HERO_PHOTO_PAGE = "https://www.pexels.com/photo/an-inflatable-slide-6379672/"
 HERO_PHOTO_CREDIT = "Thérésa Hedges"
-HERO_BASE = "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&cs=tinysrgb&fit=crop"
-HERO_SRC = HERO_BASE + "&w=1600&h=900"
-HERO_SRCSET = ", ".join(f"{HERO_BASE}&w={w}&h={h} {w}w" for w, h in [(640, 720), (1024, 760), (1600, 900), (2200, 1100)])
-OG_IMAGE = HERO_BASE + "&w=1200&h=630"
+HERO_WIDTHS = (640, 750, 828, 1024, 1600, 2200)
+HERO_SRC = "/images/hero/hero-1600.jpg"
+HERO_SRCSET = ", ".join(f"/images/hero/hero-{w}.jpg {w}w" for w in HERO_WIDTHS)
+HERO_SRCSET_WEBP = ", ".join(f"/images/hero/hero-{w}.webp {w}w" for w in HERO_WIDTHS)
+HERO_SRCSET_AVIF = ", ".join(f"/images/hero/hero-{w}.avif {w}w" for w in HERO_WIDTHS)
+HERO_PRELOAD = (
+    '<link rel="preload" as="image" type="image/avif" '
+    f'imagesrcset="{HERO_SRCSET_AVIF}" imagesizes="100vw" fetchpriority="high">'
+)
+# Keep social preview URLs unchanged.
+OG_IMAGE = "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=630"
+BH_WIDTHS = (400, 600, 720, 800)
 
 SERVICES = {
     "classic-bounce-house-rentals": "Classic Bounce House Rentals",
@@ -253,8 +261,68 @@ def footer(quote_href="/#quote"):
 FOOTER = footer()
 
 GA4_ID = "G-FLXJLX1PC4"
-GA4 = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA4_ID}");</script>"""
-ADSENSE = '<meta name="google-adsense-account" content="ca-pub-9332749804326149"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>'
+# Keep the same GA4 property and event hooks, but load gtag.js after window load
+# so the 185 KB tag does not compete with LCP on simulated slow 4G.
+# Load third-party tags after LCP so they stay available without competing
+# with the LCP image/text on simulated slow 4G.
+LCP_READY = (
+    "function whenLcpReady(fn){var called=false;function go(){if(called)return;called=true;fn();}"
+    "try{var po=new PerformanceObserver(function(list){if(list.getEntries().length){po.disconnect();go();}});"
+    "po.observe({type:'largest-contentful-paint',buffered:true});}catch(e){}"
+    "window.addEventListener('load',function(){setTimeout(go,1200);});setTimeout(go,3000);}"
+)
+GA4 = (
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    f'gtag("js",new Date());gtag("config","{GA4_ID}");'
+    + LCP_READY +
+    "whenLcpReady(function(){if(window.__gaLoaded)return;window.__gaLoaded=1;"
+    'var s=document.createElement("script");'
+    f's.src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}";s.async=true;'
+    "document.head.appendChild(s);});"
+    "</script>"
+)
+# Keep the AdSense publisher tag, loaded after first paint / window load.
+ADSENSE = (
+    '<meta name="google-adsense-account" content="ca-pub-9332749804326149">'
+    "<script>" + LCP_READY +
+    "whenLcpReady(function(){if(window.__adsLoaded)return;window.__adsLoaded=1;"
+    'var s=document.createElement("script");'
+    's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149";'
+    's.async=true;s.crossOrigin="anonymous";document.head.appendChild(s);});'
+    "</script>"
+)
+
+
+def srcset_for(base, ext, widths):
+    return ", ".join(f"{base}-{w}.{ext} {w}w" for w in widths)
+
+
+def bounce_picture(alt, css_class="", width=600, height=450, sizes="(max-width: 760px) calc(100vw - 40px), 600px", lazy=True, priority=False):
+    base = "/images/bounce-houses/rainbow-castle-1"
+    attrs = f' src="{base}.jpg" srcset="{srcset_for(base, "jpg", BH_WIDTHS)}" sizes="{sizes}" alt="{esc(alt)}" width="{width}" height="{height}"'
+    if css_class:
+        attrs = f' class="{css_class}"' + attrs
+    if lazy:
+        attrs += ' loading="lazy"'
+    if priority:
+        attrs += ' fetchpriority="high"'
+    return (
+        "<picture>"
+        f'<source type="image/avif" srcset="{srcset_for(base, "avif", BH_WIDTHS)}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{srcset_for(base, "webp", BH_WIDTHS)}" sizes="{sizes}">'
+        f"<img{attrs}>"
+        "</picture>"
+    )
+
+
+def hero_picture():
+    return (
+        "<picture>"
+        f'<source type="image/avif" srcset="{HERO_SRCSET_AVIF}" sizes="100vw">'
+        f'<source type="image/webp" srcset="{HERO_SRCSET_WEBP}" sizes="100vw">'
+        f'<img class="hero-bg" src="{HERO_SRC}" srcset="{HERO_SRCSET}" sizes="100vw" alt="" fetchpriority="high" width="1600" height="900">'
+        "</picture>"
+    )
 
 
 def faq_block(faqs):
@@ -282,7 +350,17 @@ def faq_block(faqs):
     return section, f'<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False)}\n</script>\n'
 
 
-def head(title, desc, canonical, extra=""):
+def load_css():
+    return open(os.path.join(ROOT, "css", "style.css"), encoding="utf-8").read()
+
+
+SITE_CSS = None
+
+
+def head(title, desc, canonical, extra="", lcp_preload=""):
+    global SITE_CSS
+    if SITE_CSS is None:
+        SITE_CSS = load_css()
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -309,7 +387,9 @@ def head(title, desc, canonical, extra=""):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG_IMAGE}">
-<link rel="stylesheet" href="/css/style.css">
+{lcp_preload}<style>
+{SITE_CSS}
+</style>
 {GA4}
 {ADSENSE}
 {extra}</head>
@@ -405,7 +485,7 @@ def build_index(providers):
     html_out = head(
         "Atlanta Bounce House Rental Directory | Connect With All Providers And Compare",
         "Atlanta Bounce House Rental directory connecting you with all local providers. Search by service, compare bounce houses, water slides, obstacle courses and party rentals across Atlanta, Georgia. Free quotes.",
-        DOMAIN + "/", extra)
+        DOMAIN + "/", extra, lcp_preload=HERO_PRELOAD)
     sc = {x["slug"]: x for x in (SERVICE_CONTENT or [])}
     svc_cards = "\n      ".join(
         f'''<a class="svc-card" href="/services/{k}/">
@@ -417,7 +497,7 @@ def build_index(providers):
     bh = json.load(open(os.path.join(ROOT, "data", "bounce-houses.json")))
     bh_cards = "\n      ".join(
         f'''<a class="bh-feature" href="/bounce-houses/{it["slug"]}/">
-        <img src="{it["images"][0]}" alt="{esc(it["name"])} set up on a lawn" width="480" height="480" loading="lazy">
+        {bounce_picture(it["name"] + " set up on a lawn", width=480, height=480, sizes="(max-width: 760px) 100vw, 300px", lazy=True)}
         <div>
           <div class="eyebrow">{esc(it["category"])}</div>
           <h3>{esc(it["name"])}</h3>
@@ -434,7 +514,7 @@ def build_index(providers):
 
     html_out += header("home") + f'''
 <section class="hero">
-  <img class="hero-bg" src="{HERO_SRC}" srcset="{HERO_SRCSET}" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1600" height="900">
+  {hero_picture()}
   <div class="container hero-grid">
     <div class="hero-copy">
       <div class="hero-eyebrow">Free quotes &middot; All of metro Atlanta</div>
@@ -696,7 +776,8 @@ def build_partner_pages(providers):
         <h2>Location</h2>
         <p class="muted" style="margin-bottom:14px;">{addr}</p>
         <div class="map-wrap">
-          <iframe title="Map showing {esc(name)} in {esc(it["city"])}, {esc(it["state"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{map_embed(it)}"></iframe>
+          <iframe title="Map showing {esc(name)} in {esc(it["city"])}, {esc(it["state"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="{map_embed(it)}"></iframe>
+          <noscript><iframe title="Map showing {esc(name)} in {esc(it["city"])}, {esc(it["state"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{map_embed(it)}"></iframe></noscript>
         </div>
 
         <h2 style="margin-top:36px;">Similar Providers in Atlanta</h2>
@@ -945,7 +1026,8 @@ def build_bounce_houses():
     for it in items:
         from_price = it["pricing"][0]["price"]
         has_img = True  # placeholder toggle; real check would test file existence
-        img_html = (f'<img class="bh-card-img" src="{it["images"][0]}" alt="{esc(it["name"])}" loading="lazy" width="600" height="450">'
+        img_html = (bounce_picture(it["name"], css_class="bh-card-img", width=600, height=450,
+                                   sizes="(max-width: 760px) calc(100vw - 40px), 360px", lazy=False, priority=True)
                     if has_img else
                     f'<div class="bh-card-img-placeholder">Image coming soon</div>')
         cards.append(f'''    <a class="bh-card" href="/bounce-houses/{it["slug"]}/">
@@ -958,10 +1040,18 @@ def build_bounce_houses():
     </a>''')
     cards_html = "\n".join(cards)
 
+    bh_preload = (
+        '<link rel="preload" as="image" type="image/avif" '
+        'imagesrcset="/images/bounce-houses/rainbow-castle-1-400.avif 400w, '
+        '/images/bounce-houses/rainbow-castle-1-600.avif 600w, '
+        '/images/bounce-houses/rainbow-castle-1-720.avif 720w, '
+        '/images/bounce-houses/rainbow-castle-1-800.avif 800w" '
+        'imagesizes="(max-width: 760px) calc(100vw - 40px), 360px" fetchpriority="high">'
+    )
     idx = head(
         "Bounce Houses for Rent in Atlanta Georgia | ATL Bounce House Rentals",
         "Browse bounce houses available for rent across Atlanta, Georgia. Classic castles, rainbow combos and more — setup and teardown included. Call (401) 889-0182 for pricing and availability.",
-        DOMAIN + "/bounce-houses/")
+        DOMAIN + "/bounce-houses/", lcp_preload=bh_preload)
     idx += header("bounce-houses") + f'''
 <div class="page-head">
   <div class="container">
@@ -1017,7 +1107,9 @@ def build_bounce_houses():
 
         imgs = it.get("images", [])
         gallery_html = "\n".join(
-            f'<img src="{esc(src)}" alt="{esc(it["name"])}" loading="lazy">' for src in imgs
+            bounce_picture(it["name"], width=800, height=800, sizes="(max-width: 900px) calc(100vw - 40px), 640px",
+                           lazy=False, priority=(i == 0))
+            for i, src in enumerate(imgs)
         ) if imgs else f'<div class="bh-gallery-placeholder">Photos coming soon — call {PHONE_DISPLAY} to see more.</div>'
 
         ld = json.dumps({
@@ -1037,12 +1129,18 @@ def build_bounce_houses():
         }, ensure_ascii=False)
 
         extra = f'<script type="application/ld+json">\n{ld}\n</script>'
+        gallery_preload = ""
+        if imgs:
+            gallery_preload = (
+                '<link rel="preload" as="image" type="image/avif" '
+                'href="/images/bounce-houses/rainbow-castle-1-800.avif" fetchpriority="high">'
+            )
 
         page = head(
             f'{it["name"]} Rental Atlanta Georgia | ATL Bounce House Rentals',
             f'Rent the {it["name"]} in Atlanta, Georgia. {it["tagline"]} Starting at ${it["pricing"][0]["price"]}. Call (401) 889-0182 or request a quote.',
             f'{DOMAIN}/bounce-houses/{it["slug"]}/',
-            extra)
+            extra, lcp_preload=gallery_preload)
         page += header("bounce-houses") + f'''
 <div class="page-head">
   <div class="container">
