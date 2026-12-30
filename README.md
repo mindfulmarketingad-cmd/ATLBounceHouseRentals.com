@@ -44,9 +44,9 @@ small Python build script from data files.
 - `js/leads.js` — leads board rendering, partner login gating, blur for guests.
 
 ### Hero image
-The homepage hero uses `images/hero-bounce-house.jpg` as a background (see the
-`.hero` rule in `css/style.css`). **Add that file** to `images/` — until then the
-hero falls back to a light-blue gradient. See `images/README.txt`.
+The homepage hero uses self-hosted AVIF/WebP/JPEG files in `images/hero/`
+(`hero-640` through `hero-2200`) with a responsive `srcset` and
+`fetchpriority="high"`. The photo is the Pexels image by Thérésa Hedges.
 
 ### Regenerating after data/content changes
 Edit the JSON in `data/`, then run `python3 build.py` and commit the output.

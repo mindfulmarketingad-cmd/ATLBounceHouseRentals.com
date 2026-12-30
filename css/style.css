@@ -69,6 +69,7 @@ a:hover { text-decoration: underline; }
 /* ---------- Hero ---------- */
 /* Photo: Thérésa Hedges on Pexels, loaded as an <img> (.hero-bg) for fast paint. */
 .hero { position: relative; overflow: hidden; color: #fff; padding: 64px 0 78px; background: #0f2338; }
+.hero picture { position: absolute; inset: 0; display: block; z-index: 0; }
 .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: 0; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(10,22,38,0.92) 0%, rgba(10,22,38,0.80) 45%, rgba(10,22,38,0.45) 100%); }
 .hero .container { position: relative; z-index: 2; }
@@ -119,6 +120,7 @@ a:hover { text-decoration: underline; }
 .bh-features { display: grid; grid-template-columns: 1fr; gap: 22px; }
 .bh-feature { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; color: var(--ink); text-decoration: none; }
 .bh-feature:hover { box-shadow: var(--shadow); text-decoration: none; }
+.bh-feature picture { display: block; }
 .bh-feature img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; display: block; }
 .bh-feature h3 { font-size: 1.35rem; margin-bottom: 6px; }
 .bh-feature p { color: var(--muted); }
@@ -312,6 +314,7 @@ table.hours tr.today td.day::after { content: " • Today"; font-size: 0.72rem; 
 .bh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 28px; }
 .bh-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; transition: box-shadow 0.15s, transform 0.15s; text-decoration: none; color: inherit; display: block; }
 .bh-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); text-decoration: none; }
+.bh-card picture { display: block; }
 .bh-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--sky); display: block; }
 .bh-card-img-placeholder { width: 100%; aspect-ratio: 4/3; background: var(--sky); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.88rem; }
 .bh-card-body { padding: 18px 20px 20px; }
@@ -323,6 +326,7 @@ table.hours tr.today td.day::after { content: " • Today"; font-size: 0.72rem; 
 /* Bounce house detail page */
 .bh-detail { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
 .bh-gallery { position: sticky; top: 20px; }
+.bh-gallery picture { display: block; }
 .bh-gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; margin-bottom: 10px; object-fit: cover; }
 .bh-gallery-placeholder { width: 100%; aspect-ratio: 4/3; background: var(--sky); border-radius: 12px; border: 1px solid var(--sky-2); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
 .bh-info { display: flex; flex-direction: column; gap: 22px; }
